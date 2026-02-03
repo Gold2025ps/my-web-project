@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Ordering and Delivery Managment System</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/Food order.css">
+    <link rel="stylesheet" href="../css/toast.css">
+</head>
+
+<body>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toast-container"></div>
+
+    <!-- LOGIN PAGE -->
+    <div id="login-page" class="login-wrapper">
+        <div class="login-card">
+            <div class="login-header">
+                <!-- MARQUEE FOR LOGIN HEADER -->
+                <div class="marquee-container">
+                    <div class="marquee-content">
+                        <i class="fas fa-utensils"></i> WELCOME TO OUR FOOD ORDERING SYSTEM &nbsp;&nbsp;&nbsp; <i
+                            class="fas fa-star"></i> &nbsp;&nbsp;&nbsp;
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Username</label>
+                <input type="text" id="username" class="form-input" placeholder="username">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <div style="position: relative;">
+                    <input type="password" id="password" class="form-input" placeholder="password"
+                        style="padding-right: 45px;">
+                    <i class="fas fa-eye" id="toggle-login-password"
+                        style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-light);"></i>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button id="login-btn" class="btn btn-primary" type="button">LOGIN</button>
+                <button id="signup-btn" class="btn btn-secondary">SIGN UP</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIGNUP PAGE -->
+    <div id="signup-page" class="login-wrapper" style="display: none;">
+        <div class="login-card">
+            <div class="login-header">
+                <!-- MARQUEE FOR SIGNUP HEADER -->
+                <div class="marquee-container">
+                    <div class="marquee-content">
+                        <i class="fas fa-user-plus"></i> CREATE YOUR ACCOUNT &nbsp;&nbsp;&nbsp; <i
+                            class="fas fa-star"></i> &nbsp;&nbsp;&nbsp; JOIN OUR FOOD COMMUNITY
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Username</label>
+                <input type="text" id="signup-username" class="form-input" placeholder="username">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <div style="position: relative;">
+                    <input type="password" id="signup-password" class="form-input" placeholder="password"
+                        style="padding-right: 45px;">
+                    <i class="fas fa-eye" id="toggle-signup-password"
+                        style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-light);"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Confirm Password</label>
+                <div style="position: relative;">
+                    <input type="password" id="signup-confirm-password" class="form-input"
+                        placeholder="confirm password" style="padding-right: 45px;">
+                    <i class="fas fa-eye" id="toggle-confirm-password"
+                        style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-light);"></i>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button id="create-account-btn" class="btn btn-primary">CREATE ACCOUNT</button>
+                <button id="back-to-login-btn" class="btn btn-secondary">BACK TO LOGIN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOMER DASHBOARD -->
+    <div id="customer-dashboard" class="dashboard">
+        <header class="dashboard-header">
+            <div class="user-controls">
+                <div class="user-badge"><i class="fas fa-user"></i> <span id="customer-username">User</span></div>
+            </div>
+
+            <!-- MARQUEE FOR CUSTOMER HEADER -->
+            <div class="header-title-container marquee-container">
+                <div class="marquee-content">
+                    WELCOME TO OUR EXCLUSIVE FOOD ORDERING SERVICE &nbsp;&nbsp;|&nbsp;&nbsp; Fresh Food
+                    &nbsp;&nbsp;|&nbsp;&nbsp; Fast Delivery &nbsp;&nbsp;|&nbsp;&nbsp; Enjoy Your Meal
+                </div>
+            </div>
+
+            <button id="customer-logout" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </header>
+
+        <div class="container">
+            <!-- TABS -->
+            <div class="nav-tabs">
+                <div class="nav-item active" onclick="switchTab('customer', 'menu')">
+                    <i class="fas fa-book-open"></i> Menu
+                </div>
+                <div class="nav-item" onclick="switchTab('customer', 'cart')">
+                    <i class="fas fa-shopping-cart"></i> Cart
+                </div>
+                <div class="nav-item" onclick="switchTab('customer', 'orders')">
+                    <i class="fas fa-receipt"></i> Orders
+                </div>
+            </div>
+
+            <!-- MENU CONTENT -->
+            <div id="customer-menu-tab" class="tab-content active">
+                <div class="d-flex justify-content-between mb-4">
+                    <h2 class="card-title">Our Menu</h2>
+                    <select id="category-filter" class="form-input" style="width: 200px;">
+                        <option value="all">All Categories</option>
+                        <option value="Pizza">Pizza</option>
+                        <option value="Burger">Burger</option>
+                        <option value="Salad">Salad</option>
+                        <option value="Beverages">Beverages</option>
+                        <option value="Habesha Foods">Habesha Foods</option>
+                    </select>
+                </div>
+                <div id="menu-items" class="grid-container">
+                    <!-- Menu Items Injected via JS -->
+                </div>
+            </div>
+
+            <!-- CART CONTENT -->
+            <div id="customer-cart-tab" class="tab-content">
+                <h2 class="card-title">Your Cart</h2>
+                <div class="card p-4 maximized-cart"
+                    style="width: 100%; min-height: 60vh; display: flex; flex-direction: column; padding: 60px !important;">
+                    <div id="cart-items" class="mb-4"></div>
+
+                    <div class="cart-summary" style="border-top: 1px solid #333; padding-top: 20px;">
+                        <h3 class="price-tag text-right" id="cart-total">Total: 0.00 Birr</h3>
+
+                        <div class="form-group mt-4">
+                            <label class="form-label">Delivery Address</label>
+                            <input type="text" id="delivery-address" class="form-input"
+                                placeholder="House number, Street name...">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Payment Method</label>
+                            <div style="display: flex; gap: 20px; color: var(--text-light);">
+                                <label><input type="radio" name="payment-method" value="CBE" checked> CBE
+                                    Transfer</label>
+                                <label><input type="radio" name="payment-method" value="Telebirr"> Telebirr</label>
+                            </div>
+                        </div>
+
+                        <button id="place-order-btn" class="btn btn-primary w-100"
+                            style="width: 100%; margin-top: 20px;">
+                            PLACE ORDER
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ORDERS CONTENT -->
+            <div id="customer-orders-tab" class="tab-content">
+                <h2 class="card-title">My Order History</h2>
+                <div id="orders-list" class="grid-container" style="grid-template-columns: 1fr;">
+                    <!-- Orders Injected JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD -->
+    <div id="admin-dashboard" class="dashboard">
+        <header class="dashboard-header">
+            <div class="user-controls">
+                <div class="user-badge" style="color: var(--warning-color);"><i class="fas fa-shield-alt"></i>
+                    Administrator</div>
+            </div>
+
+            <!-- MARQUEE FOR ADMIN HEADER -->
+            <div class="header-title-container marquee-container">
+                <div class="marquee-content">
+                    ADMINISTRATION PANEL &nbsp;&nbsp;|&nbsp;&nbsp; MANAGE MENU &nbsp;&nbsp;|&nbsp;&nbsp; TRACK ORDERS
+                    &nbsp;&nbsp;|&nbsp;&nbsp; DELIVERY METRICS
+                </div>
+            </div>
+
+            <button id="admin-logout" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </header>
+
+        <div class="container">
+            <div class="nav-tabs">
+                <div class="nav-item active" onclick="switchTab('admin', 'menu')">Menu Management</div>
+                <div class="nav-item" onclick="switchTab('admin', 'orders')">Orders Management</div>
+                <div class="nav-item" onclick="switchTab('admin', 'delivery')">Delivery Management</div>
+            </div>
+
+            <!-- ADMIN MENU TAB -->
+            <div id="admin-menu-tab" class="tab-content active">
+                <div class="admin-controls">
+                    <h3 class="card-title">Add / Edit Item</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <input type="text" id="item-name" class="form-input" placeholder="Item Name">
+                        <input type="number" id="item-price" class="form-input" placeholder="Price">
+                        <input type="text" id="item-category" class="form-input" placeholder="Category">
+                        <input type="text" id="item-image" class="form-input" placeholder="Image URL">
+                        <input type="text" id="item-description" class="form-input" placeholder="Description"
+                            style="grid-column: span 2;">
+                    </div>
+                    <div class="mt-4" style="display: flex; gap: 10px;">
+                        <label style="color:white; display:flex; align-items:center; gap:5px;">
+                            <input type="checkbox" id="item-available" checked> Available
+                        </label>
+                        <button id="add-item-btn" class="btn btn-primary" style="margin-left:auto;">Add Item</button>
+                        <button id="update-item-btn" class="btn btn-secondary">Update</button>
+                        <button id="delete-item-btn" class="btn"
+                            style="background:#ff3b30; color:white;">Delete</button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Price</th>
+                                <th>Category</th>
+                                <th>Image</th>
+                                <th>Active</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-menu-table"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ADMIN ORDERS TAB -->
+            <div id="admin-orders-tab" class="tab-content">
+                <div class="admin-controls">
+                    <div style="display:flex; gap:15px;">
+                        <select id="order-status" class="form-input">
+                            <option value="Pending">Set Status: Pending</option>
+                            <option value="Confirmed">Set Status: Confirmed</option>
+                            <option value="Preparing">Set Status: Preparing</option>
+                            <option value="Out for Delivery">Set Status: Out for Delivery</option>
+                            <option value="Delivered">Set Status: Delivered</option>
+                        </select>
+                        <select id="payment-status" class="form-input">
+                            <option value="Pending">Payment: Pending</option>
+                            <option value="Confirmed">Payment: Confirmed</option>
+                            <option value="Failed">Payment: Failed</option>
+                        </select>
+                        <button id="update-order-btn" class="btn btn-primary">Update Order</button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Date</th>
+                                <th>User</th>
+                                <th>Items</th>
+                                <th>Amount (Birr)</th>
+                                <th>Address</th>
+                                <th>Payment Method</th>
+                                <th>Payment Status</th>
+                                <th>Order Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-orders-table"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ADMIN DELIVERY TAB -->
+            <div id="admin-delivery-tab" class="tab-content">
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-number" id="total-riders">0</div>
+                        <div class="stat-label">Active Riders</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="total-orders">0</div>
+                        <div class="stat-label">Total Orders</div>
+                    </div>
+                </div>
+
+                <div class="admin-controls">
+                    <button id="add-rider-modal-btn" class="btn btn-primary">Add Rider</button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Customer</th>
+                                <th>Order ID</th>
+                                <th>Address</th>
+                                <th>Load</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="riders-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DELIVERY DASHBOARD -->
+    <div id="delivery-dashboard" class="dashboard">
+        <header class="dashboard-header">
+            <div class="user-controls">
+                <div class="user-badge" style="color: var(--success-color);">
+                    <i class="fas fa-motorcycle"></i>
+                    <span id="rider-profile-name">Rider</span>
+                    <span class="status-dot"
+                        style="height: 10px; width: 10px; background-color: #4cd964; border-radius: 50%; display: inline-block; margin-left: 8px;"></span>
+                    <span style="font-size: 0.8rem; margin-left: 4px; color: #4cd964;">Active</span>
+                </div>
+            </div>
+
+            <!-- MARQUEE FOR DELIVERY HEADER -->
+            <div class="header-title-container marquee-container">
+                <div class="marquee-content">
+                    DELIVERY MANAGEMENT SYSTEM &nbsp;&nbsp;|&nbsp;&nbsp; RIDER TRACKING &nbsp;&nbsp;|&nbsp;&nbsp; ORDER
+                    DISPATCH &nbsp;&nbsp;|&nbsp;&nbsp; OPTIMIZED ROUTES
+                </div>
+            </div>
+
+            <button id="delivery-logout" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </header>
+
+        <div class="container">
+            <!-- RIDER TABS -->
+            <ul class="nav-tabs" style="margin-bottom: 2rem;">
+                <li class="nav-item active" onclick="switchTab('delivery', 'orders')">Delivery Management</li>
+                <li class="nav-item" id="tab-rider-profile" onclick="switchTab('delivery', 'profile')">Rider Management
+                </li>
+            </ul>
+
+            <!-- RIDER PROFILE TAB -->
+            <div id="delivery-profile-tab" class="tab-content" style="display: none;">
+                <div class="card p-4">
+                    <h2 class="card-title mb-4" style="text-align: center; font-size: 2.5rem;">Rider Information</h2>
+                    <div id="rider-profile-details" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <!-- Content populated by JS -->
+                        <p class="text-muted">Loading profile...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DELIVERY MANAGEMENT (Main Content) -->
+            <div id="delivery-orders-tab" class="tab-content active">
+                <!-- RIDER STATS SECTION (Added for Standard Look) -->
+                <div class="stats-grid mb-20">
+                    <div class="stat-box">
+                        <div class="stat-number" id="rider-pending-count">0</div>
+                        <div class="stat-label">Pending Pickups</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="rider-delivered-count">0</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                </div>
+
+                <!-- Filter and Orders List -->
+                <div class="admin-controls">
+                    <select id="delivery-filter" class="form-input">
+                        <option value="all">All Deliveries</option>
+                        <option value="pending">Pending Pickup</option>
+                        <option value="out-for-delivery">On The Way</option>
+                        <option value="delivered">Completed</option>
+                    </select>
+                </div>
+                <div id="delivery-orders-list" class="grid-container" style="display: block;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD RIDER -->
+    <div id="add-rider-modal" class="modal-overlay">
+        <div class="custom-modal">
+            <div class="custom-modal-header">
+                <h3>Add New Rider</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" id="rider-name" class="form-input" placeholder="Rider Name">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Phone</label>
+                <input type="text" id="rider-phone" class="form-input" placeholder="+251...">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Delivered Customer Name</label>
+                <input type="text" id="delivered-customer-name" class="form-input" placeholder="Customer Name">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Order ID</label>
+                <input type="text" id="rider-order-id" class="form-input" placeholder="Order ID (e.g., #1001)">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Customer Address</label>
+                <input type="text" id="rider-customer-address" class="form-input" placeholder="Customer Address">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Status</label>
+                <select id="rider-status" class="form-input">
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Starting Orders</label>
+                <input type="number" id="initial-orders" class="form-input" value="0">
+            </div>
+            <button id="save-rider-btn" class="btn btn-primary w-100" style="width:100%">Create Rider
+                Profile</button>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script type="module" src="../js/auth.js"></script>
+    <script type="module" src="../js/customer.js"></script>
+    <script type="module" src="../js/admin.js"></script>
+    <script type="module" src="../js/delivery.js"></script>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
